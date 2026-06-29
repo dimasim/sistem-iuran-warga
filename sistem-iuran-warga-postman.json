@@ -1,0 +1,245 @@
+{
+	"info": {
+		"_postman_id": "b3e34b9d-51a8-4c9c-b17d-7ea88fa7b2cd",
+		"name": "SI-Iuran Warga RT API",
+		"description": "Koleksi API untuk Sistem Informasi Iuran Warga RT (Laravel 11)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Warga",
+			"item": [
+				{
+					"name": "Get All Warga",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/warga",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"warga"
+							]
+						},
+						"description": "Mengambil semua daftar warga RT."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Iuran",
+			"item": [
+				{
+					"name": "Get All Iuran",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/iuran",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"iuran"
+							]
+						},
+						"description": "Mengambil seluruh transaksi pencatatan iuran warga."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Iuran",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_warga\": 1,\n  \"bulan\": \"2024-04\",\n  \"jumlah_iuran\": 50000,\n  \"status\": \"pending\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/iuran",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"iuran"
+							]
+						},
+						"description": "Menambahkan data transaksi iuran baru."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Detail Iuran",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/iuran/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"iuran",
+								"1"
+							]
+						},
+						"description": "Mengambil detail satu data iuran berdasarkan ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Iuran",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"selesai\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/iuran/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"iuran",
+								"1"
+							]
+						},
+						"description": "Memperbarui data status iuran warga (contoh: mengubah menjadi selesai)."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Iuran",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/iuran/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"iuran",
+								"1"
+							]
+						},
+						"description": "Menghapus data transaksi iuran warga berdasarkan ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Laporan Tunggakan Tahunan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/iuran/tunggakan/2024",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"iuran",
+								"tunggakan",
+								"2024"
+							]
+						},
+						"description": "Mengambil laporan akumulasi dan daftar detail tunggakan iuran warga per tahun."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		}
+	]
+}
